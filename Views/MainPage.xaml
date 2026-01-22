@@ -1,0 +1,267 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MoneyManager_2.Views.MainPage"
+    BackgroundColor="#121212">
+
+    <!-- 🔹 MAIN PAGE CONTENT -->
+    <Grid >
+        <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+            <!-- 🔝 HEADER -->
+            <Grid Padding="15"
+                  BackgroundColor="#1A1A1A"
+                  ColumnDefinitions="Auto,*,Auto"
+                  VerticalOptions="Center">
+
+                <!-- LEFT GROUP -->
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="←"
+                           FontSize="20"
+                           TextColor="White"/>
+
+                    <Label Text="Dec 2025"
+                           FontSize="18"
+                           TextColor="White"
+                           VerticalOptions="Center"/>
+
+                    <Label Text="→"
+                           FontSize="20"
+                           TextColor="White"/>
+                </HorizontalStackLayout>
+
+                <!-- CENTER GAP (INTENTIONALLY EMPTY) -->
+                <BoxView Grid.Column="1"
+                         BackgroundColor="Transparent"/>
+
+                <!-- RIGHT GROUP -->
+                <HorizontalStackLayout Grid.Column="2"
+                                       Spacing="15"
+                                       HorizontalOptions="End">
+                    <Label Text="★" TextColor="White"/>
+                    <Label Text="🔍" TextColor="White"/>
+                    <Label Text="⚙" TextColor="White"/>
+                </HorizontalStackLayout>
+
+            </Grid>
+
+
+            <!-- 🗂 TABS -->
+            <Grid Grid.Row="1" 
+                  ColumnDefinitions="*,*,*,*,*"
+                  BackgroundColor="#1A1A1A">
+                <Label Text="Daily" 
+                       TextColor="Orange"
+                       Grid.Column="0" 
+                       HorizontalOptions="Center"/>
+                <Label Text="Calendar" 
+                       TextColor="Gray"
+                       Grid.Column="1" 
+                       HorizontalOptions="Center" />
+                <Label Text="Monthly" 
+                       TextColor="Gray"
+                       Grid.Column="2" 
+                       HorizontalOptions="Center"/>
+                <Label Text="Total" 
+                       TextColor="Gray"
+                       Grid.Column="3" 
+                       HorizontalOptions="Center"/>
+                <Label Text="Note" 
+                       TextColor="Gray"
+                       Grid.Column="4" 
+                       HorizontalOptions="Center"/>
+            </Grid>
+
+            <!-- 💰 SUMMARY -->
+            <Grid Grid.Row="2" 
+                  Padding="10" 
+                  ColumnDefinitions="*,*,*"
+                  BackgroundColor="#1A1A1A">
+                <StackLayout Spacing="6" 
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
+                    <Label Text="Income" 
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+                    <Label Text="₹34,330.00" 
+                           TextColor="DodgerBlue"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <StackLayout Grid.Column="1" 
+                             Spacing="6"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
+                    <Label Text="Expenses" 
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+                    <Label Text="₹1,40,164.00" 
+                           TextColor="Red"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <StackLayout Grid.Column="2" 
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
+                    <Label Text="Total" 
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+                    <Label Text="-₹1,05,834.00" 
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+            </Grid>
+            <Grid Grid.Row="3">
+                <!-- 📜 TRANSACTIONS -->
+                <CollectionView ItemsSource="{Binding GroupedTransactions}"
+                                SelectionMode="Single"
+                                IsGrouped="True"
+                                Margin="0,0,0,70"
+                                VerticalScrollBarVisibility="Always">
+
+
+                    <!-- ================= GROUP HEADER ================= -->
+                    <CollectionView.GroupHeaderTemplate>
+                        <DataTemplate>
+                            <Grid Padding="10"
+                                  ColumnDefinitions="Auto,*,Auto,Auto"
+                                  BackgroundColor="#1A1A1A">
+
+                                <!-- DATE + WEEKDAY -->
+                                <StackLayout>
+                                    <Label Text="{Binding Day}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="White"/>
+
+                                    <Label Text="{Binding WeekDay}"
+                                           FontSize="12"
+                                           TextColor="Gray"/>
+                                </StackLayout>
+
+                                <!-- MONTH.YEAR -->
+                                <Label Text="{Binding MonthYear}"
+                                       Grid.Column="1"
+                                       VerticalOptions="End"
+                                       TextColor="Gray"/>
+
+                                <!-- TOTAL INCOME -->
+                                <Label Text="{Binding TotalIncome, StringFormat='₹ {0:N0}'}"
+                                       Grid.Column="2"
+                                       VerticalOptions="Center"
+                                       TextColor="DodgerBlue"/>
+
+                                <!-- TOTAL EXPENSE -->
+                                <Label Text="{Binding TotalExpense, StringFormat='₹ {0:N0}'}"
+                                       Grid.Column="3"
+                                       VerticalOptions="Center"
+                                       TextColor="Red"/>
+
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.GroupHeaderTemplate>
+
+
+                    <!-- ================= TRANSACTION ITEM ================= -->
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10">
+                                <Grid Padding="10"
+                       ColumnDefinitions="Auto,*,*,Auto"
+                       RowDefinitions="Auto,Auto"
+                       MinimumHeightRequest="60"
+                       BackgroundColor="#121212">
+
+
+                                    <!-- CATEGORY | ACCOUNT | DESCRIPTION -->
+                                    <StackLayout Grid.Column="1"
+                                  Grid.Row="1"
+                                  Spacing="2">
+
+                                        <Label Text="{Binding Category}"
+                                FontSize="12"
+                                TextColor="Gray"/>
+
+                                        <Label Text="{Binding Description}"
+                                FontSize="11"
+                                TextColor="DarkGray"/>
+                                    </StackLayout>
+                                    <StackLayout Grid.Column="2"
+                                  Grid.Row="1"
+                                  Spacing="2">
+                                        <Label Text="{Binding Account}"
+                                FontSize="11"
+                                TextColor="DarkGray"/>
+                                    </StackLayout>
+
+                                    <!-- AMOUNT -->
+                                    <Label Text="{Binding Amount, StringFormat='₹ {0:N0}'}"
+                            Grid.Column="3"
+                            Grid.RowSpan="2"
+                            VerticalOptions="Center"
+                            FontAttributes="Bold"
+                            TextColor="White"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+
+                </CollectionView>
+
+                <!-- Floating Add button -->
+                <Button Text="+"
+                        FontSize="24"
+                        WidthRequest="48"
+                        HeightRequest="48"
+                        CornerRadius="24"
+                        BackgroundColor="Orange"
+                        TextColor="Black"
+                        HorizontalOptions="End"
+                        VerticalOptions="End"
+                        Margin="0,0,20,20"
+                        Command="{Binding AddTransactionCommand}"/>
+            </Grid>
+
+
+            <!-- 🔽 BOTTOM NAV -->
+            <Grid Grid.Row="4"
+                  Padding="12"
+                  VerticalOptions="End"
+                  ColumnDefinitions="*,*,*,*"
+                  BackgroundColor="#1A1A1A">
+
+                <Label Text="Trans"
+                       FontSize="Subtitle"
+                       TextColor="Orange"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+                <Label Text="Stats"
+                           Grid.Column="1"
+                           FontSize="Subtitle"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+
+                <Label Text="Accounts"
+                           Grid.Column="2"
+                           FontSize="Subtitle"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+
+                <Label Text="More"
+                           Grid.Column="3"
+                           FontSize="Subtitle"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+
+            </Grid>
+
+        </Grid>
+    </Grid>
+
+</ContentPage>

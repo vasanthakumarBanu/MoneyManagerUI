@@ -1,0 +1,211 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MoneyManager_2.ViewModel"
+             x:Class="MoneyManager_2.Views.AddTransactionPage">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- TOP TABS -->
+        <Grid Padding="10"
+      ColumnDefinitions="*,*,*"
+      ColumnSpacing="10">
+
+            <Button Text="Income"
+            Grid.Column="0"
+            Command="{Binding SelectIncomeCommand}" />
+
+            <Button Text="Expense"
+            Grid.Column="1"
+            Command="{Binding SelectExpenseCommand}" />
+
+            <Button Text="Transfer"
+            Grid.Column="2"
+            Command="{Binding SelectTransferCommand}" />
+
+        </Grid>
+
+
+        <!-- FORM -->
+        <ScrollView Grid.Row="1">
+            <Grid Padding="20"
+          RowSpacing="16"
+          ColumnSpacing="12">
+
+                <!-- Columns -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Rows -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- 0 Date -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 1 Amount -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 2 Category / From -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 3 To / Account -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 4 Note -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 5 Description -->
+                </Grid.RowDefinitions>
+
+                <!-- ================= Date ================= -->
+                <Label Grid.Row="0" Grid.Column="0" Text="Date" FontAttributes="Bold"/>
+                <DatePicker Grid.Row="0" Grid.Column="1"
+                    Date="{Binding Date}"
+                    Format="dd-MM-yyyy"/>
+
+                <!-- ================= Amount ================= -->
+                <Label Grid.Row="1" Grid.Column="0" Text="Amount" FontAttributes="Bold"/>
+                <Entry Grid.Row="1" Grid.Column="1"
+               Text="{Binding Amount, StringFormat='{0:F2}'}"
+               Keyboard="Numeric"
+               Placeholder="Enter amount"/>
+
+                <!-- ================= Category (Income / Expense) ================= -->
+                <Label Grid.Row="2" Grid.Column="0"
+               Text="Category"
+               FontAttributes="Bold"
+               IsVisible="{Binding IsCategoryVisible}"/>
+
+                <Entry Grid.Row="2" Grid.Column="1"
+               Text="{Binding SelectedCategory}"
+               IsReadOnly="True"
+               IsVisible="{Binding IsCategoryVisible}">
+                    <Entry.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowCategoryCommand}" />
+                    </Entry.GestureRecognizers>
+                </Entry>
+
+                <!-- ================= From Account (Transfer) ================= -->
+                <Label Grid.Row="2" Grid.Column="0"
+               Text="From Account"
+               FontAttributes="Bold"
+               IsVisible="{Binding IsTransferVisible}"/>
+
+                <Entry Grid.Row="2" Grid.Column="1"
+               Text="{Binding FromAccount}"
+               IsReadOnly="True"
+               IsVisible="{Binding IsTransferVisible}">
+                    <Entry.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowFromAccountPanelCommand}" />
+                    </Entry.GestureRecognizers>
+                </Entry>
+
+                <!-- ================= To Account (Transfer) ================= -->
+                <Label Grid.Row="3" Grid.Column="0"
+               Text="To Account"
+               FontAttributes="Bold"
+               IsVisible="{Binding IsTransferVisible}"/>
+
+                <Entry Grid.Row="3" Grid.Column="1"
+               Text="{Binding ToAccount}"
+               IsReadOnly="True"
+               IsVisible="{Binding IsTransferVisible}">
+                    <Entry.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowToAccountPanelCommand}" />
+                    </Entry.GestureRecognizers>
+                </Entry>
+
+                <!-- ================= Account (Income / Expense) ================= -->
+                <Label Grid.Row="3" Grid.Column="0"
+               Text="Account"
+               FontAttributes="Bold"
+               IsVisible="{Binding IsAccountVisible}"/>
+
+                <Entry Grid.Row="3" Grid.Column="1"
+               Text="{Binding SelectedAccount}"
+               IsReadOnly="True"
+               IsVisible="{Binding IsAccountVisible}">
+                    <Entry.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowAccountCommand}" />
+                    </Entry.GestureRecognizers>
+                </Entry>
+
+                <!-- ================= Note ================= -->
+                <Label Grid.Row="4" Grid.Column="0" Text="Note" FontAttributes="Bold"/>
+                <Entry Grid.Row="4" Grid.Column="1"
+               Text="{Binding Note}"
+               Placeholder="Optional note"/>
+
+                <!-- ================= Description ================= -->
+                <Label Grid.Row="5" Grid.Column="0" Text="Description" FontAttributes="Bold"/>
+                <Entry Grid.Row="5" Grid.Column="1"
+               Text="{Binding Description}"
+               Placeholder="Optional description"/>
+
+            </Grid>
+        </ScrollView>
+
+        <!-- PANELS -->
+        <Grid Grid.Row="2" RowDefinitions="*,*">
+            <!-- PANELS -->
+            <Grid Grid.Row="0">
+
+                <!-- CATEGORY PANEL -->
+                <CollectionView IsVisible="{Binding IsCategoryPanelVisible}"
+                    ItemsSource="{Binding Categories}"
+                    SelectionMode="Single"
+                    SelectedItem="{Binding SelectedCategory}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding .}" Padding="16"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- ACCOUNT PANEL -->
+                <CollectionView IsVisible="{Binding IsAccountPanelVisible}"
+                    ItemsSource="{Binding Accounts}"
+                    SelectionMode="Single"
+                    SelectedItem="{Binding SelectedAccount}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding .}" Padding="16"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- FROM ACCOUNT PANEL -->
+                <CollectionView IsVisible="{Binding IsFromAccountPanelVisible}"
+                    ItemsSource="{Binding Accounts}"
+                    SelectionMode="Single"
+                    SelectedItem="{Binding FromAccount}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding .}" Padding="16"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- TO ACCOUNT PANEL -->
+                <CollectionView IsVisible="{Binding IsToAccountPanelVisible}"
+                    ItemsSource="{Binding Accounts}"
+                    SelectionMode="Single"
+                    SelectedItem="{Binding ToAccount}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding .}" Padding="16"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </Grid>
+
+            <!-- SAVE -->
+            <Button Text="Save" Grid.Row="1"
+                    HeightRequest="50"
+                    Margin="16"
+                    Command="{Binding SaveCommand}"
+                    IsEnabled="{Binding CanSave}"
+                    Opacity="{Binding CanSave, Converter={StaticResource BoolToOpacityConverter}}" />
+
+
+        </Grid>
+
+    </Grid>
+</ContentPage>
