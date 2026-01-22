@@ -1,0 +1,20 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MoneyManager_2"
+             x:Class="MoneyManager_2.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- 🌈 Existing merged dictionaries -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- ✅ Add converters BELOW merged dictionaries -->
+            <local:BoolToOpacityConverter x:Key="BoolToOpacityConverter" />
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
